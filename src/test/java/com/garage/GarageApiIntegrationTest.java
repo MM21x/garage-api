@@ -202,6 +202,13 @@ class GarageApiIntegrationTest {
                 .andExpect(jsonPath("$.flaggedIssues[0].status").value("CHECK_NOW"));
     }
 
+    @Test
+    void exposesOpenApiSpecification() throws Exception {
+        mockMvc.perform(get("/v3/api-docs"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.info.title").value("Garage API"));
+    }
+
     private Long extractId(String json) {
         int start = json.indexOf("\"id\":") + 5;
         int end = start;
