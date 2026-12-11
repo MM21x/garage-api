@@ -1,13 +1,21 @@
 package com.garage;
 
+import java.time.Clock;
+
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.annotation.Bean;
 
 @SpringBootApplication
 public class GarageApiApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(GarageApiApplication.class, args);
+	}
+
+	@Bean
+	Clock clock() {
+		return Clock.systemDefaultZone();
 	}
 
 }
