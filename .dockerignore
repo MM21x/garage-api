@@ -1,0 +1,9 @@
+target/
+.git/
+.mvn/
+.settings/
+.classpath
+.project
+.idea/
+.vscode/
+HELP.md
